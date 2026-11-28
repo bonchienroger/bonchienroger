@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="fr-CA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bon chien Roger</title>
+<meta name="description" content="Roger, futur chien d'intervention d'Espace Reliance : son parcours, ses vidéos et des outils gratuits sur le bien-être, le stress et le lien humain-animal.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: chaleureux, plein d'espoir, Roger parle au « je »
+   IDEA: le carnet de route d'un chien en formation, balisé de traces de pattes
+   PICTURE: Roger dessiné, assis avec sa veste, au bout d'un sentier de pattes
+   COLOUR and TYPE: jaune soleil dominant, bleu profond, corail en accent ; Baloo 2 + Nunito
+   LAYOUT: bandes pleine largeur, accueil en poster, sentier du parcours, grilles qui s'empilent sur mobile */
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#14202e);--ink:light-dark(#1d2b3a,#eef2f6);--soft:light-dark(#4a5a6b,#b9c5d2);
+--sun:light-dark(#f5b82e,#e0a21c);--sunpale:light-dark(#fff3d1,#22303f);--blue:light-dark(#1f4466,#9cc3e6);
+--deep:light-dark(#1f4466,#0d1621);--coral:light-dark(#e2574c,#ff7b6e);--card:light-dark(#ffffff,#1b2938);--line:light-dark(#e4e8ec,#2c3b4b)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Nunito,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Baloo 2",Nunito,sans-serif;line-height:1.05;text-wrap:balance;margin:0 0 .4em}
+h1{font-size:clamp(38px,6vw,56px)}h2{font-size:clamp(30px,4vw,42px)}h3{font-size:21px;line-height:1.2}
+p{margin:0 0 1em;max-width:66ch}
+a{color:var(--blue)}a:focus-visible,button:focus-visible{outline:3px solid var(--coral);outline-offset:3px;border-radius:6px}
+.band{padding:clamp(36px,5vw,72px) max(5vw,16px)}.wrap{max-width:1180px;margin:0 auto}
+header{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+.nav{display:flex;flex-wrap:wrap;gap:6px 20px;align-items:center;justify-content:space-between;padding:10px max(5vw,16px)}
+.logo{font:700 24px "Baloo 2",sans-serif;color:var(--ink);text-decoration:none;display:flex;align-items:center;gap:8px}
+.nav ul{display:flex;flex-wrap:wrap;gap:4px 18px;list-style:none;margin:0;padding:0}
+.nav ul a{text-decoration:none;color:var(--ink);font-weight:600;padding:10px 0;display:inline-block}
+.nav ul a:hover{color:var(--coral)}
+.hero{background:var(--sun);color:#1d2b3a}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:center}
+.hero p{font-size:19px}
+.btn{display:inline-flex;align-items:center;min-height:46px;padding:10px 22px;border-radius:999px;font-weight:700;text-decoration:none;border:2px solid #1d2b3a;margin:4px 8px 4px 0}
+.btn.main{background:#1d2b3a;color:#fff}.btn.alt{color:#1d2b3a}
+.fig{position:relative;min-height:340px;aspect-ratio:1/1;max-height:460px;width:100%}
+.fig svg{position:absolute;inset:0;width:100%;height:100%}
+.trail{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px;list-style:none;padding:0;margin:28px 0 0;position:relative}
+.trail::before{content:"";position:absolute;top:27px;left:6%;right:6%;border-top:4px dotted var(--sun)}
+.trail li{position:relative;text-align:center;padding:0 4px}
+.dot{width:58px;height:58px;border-radius:50%;margin:0 auto 12px;display:grid;place-items:center;background:var(--card);border:4px solid var(--sun);position:relative}
+.dot svg{width:26px;height:26px;fill:var(--sun)}
+.trail li.now .dot{background:var(--coral);border-color:var(--coral)}.trail li.now .dot svg{fill:#fff}
+.trail li.next .dot{border-style:dashed;border-color:var(--line)}.trail li.next .dot svg{fill:var(--line)}
+.tag{display:inline-block;font-size:13px;font-weight:700;padding:2px 10px;border-radius:999px;background:var(--coral);color:#fff;margin-bottom:6px}
+.trail p{font-size:15px;color:var(--soft);margin:0 auto}
+.soft{background:var(--sunpale)}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;margin-top:24px}
+.video{background:var(--card);border-radius:18px;overflow:hidden;border:1px solid var(--line)}
+.screen{aspect-ratio:16/9;background:var(--deep);display:grid;place-items:center;position:relative}
+.screen svg{width:64px;height:64px}
+.video div.txt{padding:16px 18px}.video p{font-size:15px;color:var(--soft);margin:0}
+.note{font-size:14px;color:var(--soft);margin-top:14px}
+.filters{display:flex;flex-wrap:wrap;gap:10px;margin:20px 0 6px}
+.filters button{font:700 15px Nunito,sans-serif;min-height:44px;padding:8px 18px;border-radius:999px;border:2px solid var(--blue);background:transparent;color:var(--blue);cursor:pointer}
+.filters button[aria-pressed=true]{background:var(--blue);color:var(--bg)}
+.tools{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:20px;margin-top:20px}
+.tool{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px;display:flex;flex-direction:column;gap:8px}
+.tool .who{font-size:13px;font-weight:700;color:var(--coral)}
+.tool p{font-size:15px;color:var(--soft);margin:0;flex:1}
+.tool a{font-weight:700;display:inline-flex;align-items:center;gap:6px;min-height:44px}
+.reliance{background:var(--deep);color:#eef2f6}
+.reliance .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;align-items:center}
+.reliance a{color:var(--sun)}
+.help{border:3px solid var(--coral);border-radius:22px;padding:clamp(20px,3vw,36px);background:var(--card)}
+.lines{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;margin-top:16px}
+.line{border-left:4px solid var(--coral);padding:4px 0 4px 14px}
+.line b{display:block;font-size:22px;font-family:"Baloo 2",sans-serif;white-space:nowrap}
+.line span{font-size:15px;color:var(--soft)}
+footer{background:var(--sun);color:#1d2b3a;font-size:15px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:16px 40px;justify-content:space-between}
+footer p{margin:0}
+@media(max-width:860px){.grid3{grid-template-columns:minmax(0,1fr)}.reliance .wrap{grid-template-columns:minmax(0,1fr)}
+.trail{grid-template-columns:minmax(0,1fr);gap:18px}.trail::before{top:10px;bottom:10px;left:28px;right:auto;border-top:0;border-left:4px dotted var(--sun)}
+.trail li{display:grid;grid-template-columns:58px minmax(0,1fr);gap:16px;text-align:left;align-items:center}.trail li .dot{margin:0}.trail p{margin:0}}
+@media(max-width:600px){.hero .wrap{grid-template-columns:minmax(0,1fr)}.fig{min-height:260px;max-height:320px}.nav ul{gap:0 14px}.nav ul a{font-size:15px}}
+@media(prefers-reduced-motion:no-preference){.tail{transform-origin:330px 300px;animation:wag 1.6s ease-in-out infinite}@keyframes wag{0%,100%{transform:rotate(-8deg)}50%{transform:rotate(10deg)}}}
+</style>
+</head>
+<body>
+<header><nav class="nav" aria-label="Navigation principale">
+  <a class="logo" href="#accueil"><svg width="28" height="28" viewBox="0 0 24 24" aria-hidden="true"><use href="#paw" fill="#e2574c"/></svg>Bon chien Roger</a>
+  <ul>
+    <li><a href="#parcours">Mon parcours</a></li>
+    <li><a href="#videos">Vidéos</a></li>
+    <li><a href="#outils">Outils gratuits</a></li>
+    <li><a href="#reliance">Espace Reliance</a></li>
+    <li><a href="#aide">Besoin d'aide</a></li>
+  </ul>
+</nav></header>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+  <symbol id="paw" viewBox="0 0 24 24"><ellipse cx="12" cy="16" rx="5.2" ry="4.4"/><ellipse cx="5.2" cy="10" rx="2.2" ry="2.8"/><ellipse cx="9.4" cy="6" rx="2.2" ry="2.9"/><ellipse cx="14.6" cy="6" rx="2.2" ry="2.9"/><ellipse cx="18.8" cy="10" rx="2.2" ry="2.8"/></symbol>
+</defs></svg>
+
+<main>
+<section class="band hero" id="accueil">
+  <div class="wrap">
+    <div>
+      <h1>Salut, moi c'est Roger.</h1>
+      <p>Je suis en formation pour devenir le chien d'intervention d'Espace Reliance, en Outaouais. Ici, je raconte mon parcours, je partage mes vidéos et je t'offre des outils gratuits pour prendre soin de toi et de ton chien.</p>
+      <a class="btn main" href="#outils">Voir les outils gratuits</a>
+      <a class="btn alt" href="#videos">Regarder mes vidéos</a>
+    </div>
+    <div class="fig" role="img" aria-label="Illustration de Roger, assis avec sa veste d'intervention, au bout d'un sentier de traces de pattes">
+      <svg viewBox="0 0 420 420" aria-hidden="true">
+        <circle cx="220" cy="200" r="170" fill="#fff3d1"/>
+        <ellipse cx="225" cy="372" rx="130" ry="18" fill="#d9981c" opacity=".55"/>
+        <g fill="#1d2b3a" opacity=".18"><use href="#paw" x="18" y="330" width="34" height="34" transform="rotate(-20 35 347)"/><use href="#paw" x="52" y="290" width="30" height="30" transform="rotate(-10 67 305)"/><use href="#paw" x="40" y="246" width="26" height="26"/></g>
+        <path class="tail" d="M318 312c28-6 52-34 50-66" stroke="#b5743c" stroke-width="18" fill="none" stroke-linecap="round"/>
+        <path d="M150 370c-6-70 8-150 72-162 70-12 104 58 100 162z" fill="#c98a4b"/>
+        <path d="M200 370c0-50 8-96 26-120 20 26 26 70 24 120z" fill="#f4dcc0"/>
+        <path d="M156 268c30 22 108 24 160 0l6 54c-54 26-120 26-172 0z" fill="#e2574c"/>
+        <rect x="214" y="280" width="44" height="24" rx="6" fill="#fff"/><path d="M236 284v16M228 292h16" stroke="#e2574c" stroke-width="5"/>
+        <rect x="168" y="350" width="34" height="26" rx="13" fill="#b5743c"/><rect x="252" y="350" width="34" height="26" rx="13" fill="#b5743c"/>
+        <ellipse cx="228" cy="150" rx="74" ry="68" fill="#c98a4b"/>
+        <path d="M160 112c-30 6-40 66-16 92 14-22 24-56 16-92zM296 112c30 6 40 66 16 92-14-22-24-56-16-92z" fill="#8f5a2b"/>
+        <ellipse cx="228" cy="178" rx="40" ry="30" fill="#f4dcc0"/>
+        <ellipse cx="228" cy="164" rx="13" ry="9" fill="#1d2b3a"/>
+        <path d="M228 174v10M214 190c8 8 20 8 28 0" stroke="#1d2b3a" stroke-width="4" fill="none" stroke-linecap="round"/>
+        <circle cx="202" cy="136" r="8" fill="#1d2b3a"/><circle cx="254" cy="136" r="8" fill="#1d2b3a"/>
+        <circle cx="205" cy="133" r="2.6" fill="#fff"/><circle cx="257" cy="133" r="2.6" fill="#fff"/>
+        <path d="M166 216c40 18 84 18 124 0" stroke="#1f4466" stroke-width="10" fill="none" stroke-linecap="round"/>
+        <circle cx="228" cy="232" r="10" fill="#f5b82e" stroke="#1f4466" stroke-width="3"/>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="parcours">
+  <div class="wrap">
+    <h2>Mon parcours de chien d'intervention</h2>
+    <p>Devenir chien d'intervention, ça ne se fait pas en une semaine. J'avance une patte à la fois, à mon rythme, avec beaucoup de récompenses et de siestes.</p>
+    <ol class="trail" id="trail"></ol>
+  </div>
+</section>
+
+<section class="band soft" id="videos">
+  <div class="wrap">
+    <h2>Mes vidéos</h2>
+    <p>Mes entraînements, mes bons coups, mes moins bons coups aussi, et des capsules sur le stress et le bien-être.</p>
+    <div class="grid3" id="vids"></div>
+    <p class="note">Les vidéos seront diffusées à partir de la chaîne YouTube de Roger. Titres donnés à titre d'exemple.</p>
+  </div>
+</section>
+
+<section class="band" id="outils">
+  <div class="wrap">
+    <h2>Outils gratuits à télécharger</h2>
+    <p>Des fiches simples, à imprimer ou à garder sur ton téléphone. Elles sont éducatives et ne remplacent pas l'aide d'une personne professionnelle.</p>
+    <div class="filters" role="group" aria-label="Filtrer les outils par public" id="filters"></div>
+    <div class="tools" id="tools" aria-live="polite"></div>
+    <p class="note">Exemples de fiches. Les PDF seront ajoutés au fur et à mesure.</p>
+  </div>
+</section>
+
+<section class="band reliance" id="reliance">
+  <div class="wrap">
+    <div>
+      <h2>Mon futur travail : Espace Reliance</h2>
+      <p>Espace Reliance est un organisme sans but lucratif qui soutient la santé mentale des intervenants d'urgence de l'Outaouais : paramédics, pompiers, policiers, répartiteurs et bien d'autres.</p>
+      <p>Mon rôle, plus tard ? Être là. Offrir une présence calme après une journée difficile, et rappeler que demander du soutien, c'est aussi du courage.</p>
+    </div>
+    <div>
+      <h3>Pour les intervenants d'urgence</h3>
+      <p>La Vigile offre de l'aide confidentielle aux personnes qui travaillent en sécurité publique et en santé.</p>
+      <p><b style="font-size:24px;font-family:'Baloo 2',sans-serif;white-space:nowrap">1 888 315-0007</b></p>
+      <p><a href="#">Visiter le site d'Espace Reliance</a></p>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="aide">
+  <div class="wrap">
+    <div class="help">
+      <h2>Besoin d'aide maintenant ?</h2>
+      <p>Si ça ne va pas, tu n'as pas à rester seul ou seule avec ça. Des personnes sont là pour t'écouter, jour et nuit.</p>
+      <div class="lines">
+        <div class="line"><b>811, option 2</b><span>Info-Social : parler à une personne intervenante psychosociale</span></div>
+        <div class="line"><b>1 866 APPELLE</b><span>1 866 277-3553, prévention du suicide au Québec</span></div>
+        <div class="line"><b>988</b><span>Appel ou texto, ligne d'aide en cas de crise suicidaire au Canada</span></div>
+        <div class="line"><b>1 888 315-0007</b><span>La Vigile, pour les intervenants d'urgence</span></div>
+      </div>
+      <p class="note">En cas de danger immédiat, compose le 911.</p>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="band">
+  <div class="wrap">
+    <p><b>Bon chien Roger</b> · Futur chien d'intervention d'Espace Reliance</p>
+    <p>Le contenu de ce site est éducatif. Il ne constitue pas un avis clinique.</p>
+  </div>
+</footer>
+
+<script>
+{
+const pawSvg='<svg viewBox="0 0 24 24" aria-hidden="true"><use href="#paw"/></svg>';
+const steps=[
+  {t:"Chiot curieux",d:"Découvrir le monde, les sons, les gens et les surfaces."},
+  {t:"Bonnes bases",d:"Assis, couché, rappel, marcher en laisse sans tirer."},
+  {t:"Socialisation",d:"Rester calme partout : foule, bruits, nouveaux lieux.",now:1},
+  {t:"Formation d'intervention",d:"Apprendre à offrir une présence apaisante, sur demande."},
+  {t:"Au travail",d:"Rejoindre les intervenants d'Espace Reliance.",next:1}
+];
+document.getElementById('trail').innerHTML=steps.map(s=>`<li class="${s.now?'now':''}${s.next?' next':''}"><div class="dot">${pawSvg}</div><div>${s.now?'<span class="tag">Je suis ici</span>':''}<h3>${s.t}</h3><p>${s.d}</p></div></li>`).join('');
+
+const vids=[
+  {t:"Ma première journée avec ma veste",d:"Spoiler : je l'ai trouvée bizarre pendant 3 minutes."},
+  {t:"Le rappel, version Roger",d:"Comment je reviens quand on m'appelle (presque toujours)."},
+  {t:"Respirer avec moi",d:"Une minute pour ralentir, à ton rythme et au mien."}
+];
+const play='<svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="30" fill="#f5b82e"/><path d="M26 20l20 12-20 12z" fill="#1d2b3a"/></svg>';
+document.getElementById('vids').innerHTML=vids.map(v=>`<article class="video"><div class="screen">${play}</div><div class="txt"><h3>${v.t}</h3><p>${v.d}</p></div></article>`).join('');
+
+const groups=["Tous","Enfants et familles","Adultes","Aînés","Intervenants","Propriétaires de chiens"];
+const tools=[
+  {g:"Enfants et familles",t:"Comment dire bonjour à un chien d'intervention",d:"Les étapes pour saluer un chien qui travaille, en toute sécurité."},
+  {g:"Enfants et familles",t:"Mes émotions avec Roger",d:"Une fiche à colorier pour nommer ce qu'on ressent."},
+  {g:"Adultes",t:"Ma boîte à outils anti-stress",d:"Des petites stratégies pour les journées chargées."},
+  {g:"Adultes",t:"Nos alliés des jours gris",d:"Comment un animal aide la routine, le mouvement et le lien social."},
+  {g:"Aînés",t:"Un animal dans ma vie, à mon rythme",d:"Les bienfaits d'un animal et les questions à se poser avant d'adopter."},
+  {g:"Intervenants",t:"Après une intervention difficile",d:"Des repères pour prendre soin de soi et de son équipe."},
+  {g:"Intervenants",t:"Le soutien entre pairs, ça ressemble à quoi ?",d:"Écouter un collègue sans avoir à tout régler."},
+  {g:"Propriétaires de chiens",t:"Les signaux de calme du chien",d:"Bâiller, se lécher le museau, détourner la tête : ce que ton chien te dit."},
+  {g:"Propriétaires de chiens",t:"3 erreurs qui sabotent le rappel",d:"Et quoi faire à la place pour qu'il revienne avec plaisir."}
+];
+let cur="Tous";
+const f=document.getElementById('filters'),box=document.getElementById('tools');
+const draw=()=>{
+  f.innerHTML=groups.map(g=>`<button type="button" aria-pressed="${g===cur}" data-g="${g}">${g}</button>`).join('');
+  box.innerHTML=tools.filter(x=>cur==="Tous"||x.g===cur).map(x=>`<article class="tool"><span class="who">${x.g}</span><h3>${x.t}</h3><p>${x.d}</p><a href="#outils" aria-label="Télécharger la fiche ${x.t} (PDF)">Télécharger le PDF</a></article>`).join('');
+};
+f.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;cur=b.dataset.g;draw();f.querySelector(`[data-g="${cur}"]`).focus()});
+draw();
+}
+</script>
+</body>
+</html>
