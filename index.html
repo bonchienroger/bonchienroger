@@ -67,6 +67,13 @@ header{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px so
 .tool .who{font-size:13px;font-weight:700;color:var(--coral)}
 .tool p{font-size:15px;color:var(--soft);margin:0;flex:1}
 .tool a{font-weight:700;display:inline-flex;align-items:center;gap:6px;min-height:44px}
+.tool .soon{font-size:14px;font-weight:700;color:var(--soft);min-height:44px;display:inline-flex;align-items:center}
+.posters{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:22px;margin-top:20px}
+.poster{background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden;display:flex;flex-direction:column}
+.poster img{width:100%;aspect-ratio:4/5;object-fit:cover;display:block}
+.poster div{padding:16px 18px;display:flex;flex-direction:column;gap:6px}
+.poster p{font-size:15px;color:var(--soft);margin:0}
+.poster a{font-weight:700;min-height:44px;display:inline-flex;align-items:center}
 .orgs{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:18px;margin-top:20px}
 .org{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px;display:flex;flex-direction:column;gap:6px}
 .org .who{font-size:13px;font-weight:700;color:var(--coral)}.org p{font-size:15px;color:var(--soft);margin:0;flex:1}
@@ -95,6 +102,7 @@ footer p{margin:0}
     <li><a href="#parcours">Mon parcours</a></li>
     <li><a href="#videos">Vidéos</a></li>
     <li><a href="#outils">Outils gratuits</a></li>
+    <li><a href="#affiches">Affiches</a></li>
     <li><a href="#organismes">Organismes</a></li>
     <li><a href="#reliance">Espace Reliance</a></li>
     <li><a href="#aide">Besoin d'aide</a></li>
@@ -145,7 +153,19 @@ footer p{margin:0}
     <p>Des fiches simples, à imprimer ou à garder sur ton téléphone. Elles sont éducatives et ne remplacent pas l'aide d'une personne professionnelle.</p>
     <div class="filters" role="group" aria-label="Filtrer les outils par public" id="filters"></div>
     <div class="tools" id="tools" aria-live="polite"></div>
-    <p class="note">Exemples de fiches. Les PDF seront ajoutés au fur et à mesure.</p>
+    <p class="note">Les autres fiches seront ajoutées au fur et à mesure.</p>
+  </div>
+</section>
+
+<section class="band" id="affiches">
+  <div class="wrap">
+    <h2>Affiches de Roger à imprimer</h2>
+    <p>Télécharge une affiche, imprime-la chez toi ou dans un comptoir photo, et mets-la dans un cadre 8 × 10 po. Un peu de calme au mur, ça fait du bien.</p>
+    <div class="posters">
+      <article class="poster"><img src="images/roger.jpg" alt="Aperçu : Roger assis, avec le message Respire, je suis là." loading="lazy"><div><h3>« Respire. Je suis là. »</h3><p>Photo de Roger avec son message, format 8 × 10 po.</p><a href="ressources/roger-affiche-8x10-respire.pdf" download>Télécharger le PDF</a></div></article>
+      <article class="poster"><img src="images/roger.jpg" alt="Aperçu : photo de Roger sans texte." loading="lazy"><div><h3>Roger, sans texte</h3><p>La photo seule, pour un cadre déco, format 8 × 10 po.</p><a href="ressources/roger-affiche-8x10-photo.pdf" download>Télécharger le PDF</a></div></article>
+    </div>
+    <p class="note">Usage personnel et dans les milieux à but non lucratif permis ; revente interdite. D'autres photos et formats (11 × 14, 16 × 20) s'en viennent.</p>
   </div>
 </section>
 
@@ -229,7 +249,7 @@ document.getElementById('vids').innerHTML=vids.map(v=>`<article class="video"><d
 
 const groups=["Tous","Enfants et familles","Adultes","Aînés","Intervenants","Propriétaires de chiens"];
 const tools=[
-  {g:"Enfants et familles",t:"Comment dire bonjour à un chien d'intervention",d:"Les étapes pour saluer un chien qui travaille, en toute sécurité."},
+  {g:"Enfants et familles",t:"Comment dire bonjour à un chien qui travaille",d:"Les 7 conseils de Roger pour saluer un chien d'intervention, en toute sécurité.",f:"ressources/roger-fiche-dire-bonjour.pdf"},
   {g:"Enfants et familles",t:"Mes émotions avec Roger",d:"Une fiche à colorier pour nommer ce qu'on ressent."},
   {g:"Adultes",t:"Ma boîte à outils anti-stress",d:"Des petites stratégies pour les journées chargées."},
   {g:"Adultes",t:"Nos alliés des jours gris",d:"Comment un animal aide la routine, le mouvement et le lien social."},
@@ -243,7 +263,7 @@ let cur="Tous";
 const f=document.getElementById('filters'),box=document.getElementById('tools');
 const draw=()=>{
   f.innerHTML=groups.map(g=>`<button type="button" aria-pressed="${g===cur}" data-g="${g}">${g}</button>`).join('');
-  box.innerHTML=tools.filter(x=>cur==="Tous"||x.g===cur).map(x=>`<article class="tool"><span class="who">${x.g}</span><h3>${x.t}</h3><p>${x.d}</p><a href="#outils" aria-label="Télécharger la fiche ${x.t} (PDF)">Télécharger le PDF</a></article>`).join('');
+  box.innerHTML=tools.filter(x=>cur==="Tous"||x.g===cur).map(x=>`<article class="tool"><span class="who">${x.g}</span><h3>${x.t}</h3><p>${x.d}</p>${x.f?`<a href="${x.f}" download aria-label="Télécharger la fiche ${x.t} (PDF)">Télécharger le PDF</a>`:`<span class="soon">Bientôt disponible</span>`}</article>`).join('');
 };
 f.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;cur=b.dataset.g;draw();f.querySelector(`[data-g="${cur}"]`).focus()});
 draw();
