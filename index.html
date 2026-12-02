@@ -67,6 +67,10 @@ header{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px so
 .tool .who{font-size:13px;font-weight:700;color:var(--coral)}
 .tool p{font-size:15px;color:var(--soft);margin:0;flex:1}
 .tool a{font-weight:700;display:inline-flex;align-items:center;gap:6px;min-height:44px}
+.orgs{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:18px;margin-top:20px}
+.org{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px;display:flex;flex-direction:column;gap:6px}
+.org .who{font-size:13px;font-weight:700;color:var(--coral)}.org p{font-size:15px;color:var(--soft);margin:0;flex:1}
+.org a{font-weight:700;min-height:44px;display:inline-flex;align-items:center}
 .reliance{background:var(--deep);color:#eef2f6}
 .reliance .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;align-items:center}
 .reliance a{color:var(--sun)}
@@ -91,6 +95,7 @@ footer p{margin:0}
     <li><a href="#parcours">Mon parcours</a></li>
     <li><a href="#videos">Vidéos</a></li>
     <li><a href="#outils">Outils gratuits</a></li>
+    <li><a href="#organismes">Organismes</a></li>
     <li><a href="#reliance">Espace Reliance</a></li>
     <li><a href="#aide">Besoin d'aide</a></li>
     <li><a class="don-link" href="https://www.espacereliance.ca/fr/faire-un-don/detail/a-notre-tour-dintervenir/6644" target="_blank" rel="noopener">Faire un don</a></li>
@@ -141,6 +146,19 @@ footer p{margin:0}
     <div class="filters" role="group" aria-label="Filtrer les outils par public" id="filters"></div>
     <div class="tools" id="tools" aria-live="polite"></div>
     <p class="note">Exemples de fiches. Les PDF seront ajoutés au fur et à mesure.</p>
+  </div>
+</section>
+
+<section class="band soft" id="organismes">
+  <div class="wrap">
+    <h2>D'autres ressources qui font du bien</h2>
+    <p>Des organismes qui accompagnent les gens, gratuitement ou à faible coût. Je ne les remplace pas : je t'aide à les trouver.</p>
+    <div class="orgs">
+      <article class="org"><span class="who">Prévention du suicide</span><h3>Association québécoise de prévention du suicide</h3><p>Information, formations et campagnes de prévention partout au Québec.</p><a href="https://www.aqps.info/" target="_blank" rel="noopener">Visiter aqps.info</a></article>
+      <article class="org"><span class="who">Aide en ligne</span><h3>suicide.ca</h3><p>Clavardage et texto avec une personne intervenante, en tout temps, et des outils pour soi ou un proche.</p><a href="https://suicide.ca/fr" target="_blank" rel="noopener">Visiter suicide.ca</a></article>
+      <article class="org"><span class="who">Deuil</span><h3>Entraide-Deuil de l'Outaouais</h3><p>Groupes d'entraide pour adultes, adolescents et enfants endeuillés, et programme pour le deuil d'un animal.</p><a href="https://entraide-deuil.qc.ca/" target="_blank" rel="noopener">Visiter entraide-deuil.qc.ca</a></article>
+      <article class="org"><span class="who">Alzheimer et proches aidants</span><h3>Société Alzheimer Outaouais</h3><p>Soutien, information et répit pour les personnes touchées par l'Alzheimer et leurs proches.</p><a href="https://alzheimeroutaouais.com/" target="_blank" rel="noopener">Visiter alzheimeroutaouais.com</a></article>
+    </div>
   </div>
 </section>
 
