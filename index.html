@@ -37,6 +37,10 @@ header{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px so
 .hero p{font-size:19px}
 .btn{display:inline-flex;align-items:center;min-height:46px;padding:10px 22px;border-radius:999px;font-weight:700;text-decoration:none;border:2px solid #1d2b3a;margin:4px 8px 4px 0}
 .btn.main{background:#1d2b3a;color:#fff}.btn.alt{color:#1d2b3a}
+.btn.don{background:var(--coral);border-color:var(--coral);color:#fff}
+.nav .don-link{background:var(--coral);color:#fff;padding:8px 16px;border-radius:999px}.nav .don-link:hover{color:#fff;filter:brightness(1.08)}
+.donbox{margin-top:22px;padding:20px;border-radius:18px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.2)}
+.donbox p{margin:0 0 12px}
 .photo{margin:0;justify-self:center;width:min(100%,420px)}
 .photo img{display:block;width:100%;height:auto;aspect-ratio:5/6;object-fit:cover;border-radius:28px;border:6px solid #fff;box-shadow:0 18px 40px rgba(29,43,58,.25);transform:rotate(1.5deg)}
 .trail{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px;list-style:none;padding:0;margin:28px 0 0;position:relative}
@@ -89,6 +93,7 @@ footer p{margin:0}
     <li><a href="#outils">Outils gratuits</a></li>
     <li><a href="#reliance">Espace Reliance</a></li>
     <li><a href="#aide">Besoin d'aide</a></li>
+    <li><a class="don-link" href="https://www.espacereliance.ca/fr/faire-un-don/detail/a-notre-tour-dintervenir/6644" target="_blank" rel="noopener">Faire un don</a></li>
   </ul>
 </nav></header>
 
@@ -104,6 +109,7 @@ footer p{margin:0}
       <p>Je suis en formation pour devenir le chien d'intervention d'Espace Reliance, en Outaouais. Ici, je raconte mon parcours, je partage mes vidéos et je t'offre des outils gratuits pour prendre soin de toi et de ton chien.</p>
       <a class="btn main" href="#outils">Voir les outils gratuits</a>
       <a class="btn alt" href="#videos">Regarder mes vidéos</a>
+      <a class="btn don" href="https://www.espacereliance.ca/fr/faire-un-don/detail/a-notre-tour-dintervenir/6644" target="_blank" rel="noopener">Faire un don</a>
     </div>
     <figure class="photo">
       <img src="images/roger.jpg" width="800" height="960" alt="Roger, un jeune labrador chocolat, assis sur une plateforme d'entraînement bleue, la gueule ouverte et l'air content, avec un bandana bleu au cou.">
@@ -144,12 +150,16 @@ footer p{margin:0}
       <h2>Mon futur travail : Espace Reliance</h2>
       <p>Espace Reliance est un organisme sans but lucratif qui soutient la santé mentale des intervenants d'urgence de l'Outaouais : paramédics, pompiers, policiers, répartiteurs et bien d'autres.</p>
       <p>Mon rôle, plus tard ? Être là. Offrir une présence calme après une journée difficile, et rappeler que demander du soutien, c'est aussi du courage.</p>
+      <div class="donbox">
+        <p>Ma formation, ma nourriture, mes soins : chaque don aide Espace Reliance à préparer ma mission auprès des intervenants d'urgence.</p>
+        <a class="btn don" href="https://www.espacereliance.ca/fr/faire-un-don/detail/a-notre-tour-dintervenir/6644" target="_blank" rel="noopener">Faire un don pour soutenir Roger dans sa mission avec Espace Reliance</a>
+      </div>
     </div>
     <div>
       <h3>Pour les intervenants d'urgence</h3>
       <p>La Vigile offre de l'aide confidentielle aux personnes qui travaillent en sécurité publique et en santé.</p>
       <p><b style="font-size:24px;font-family:'Baloo 2',sans-serif;white-space:nowrap">1 888 315-0007</b></p>
-      <p><a href="#">Visiter le site d'Espace Reliance</a></p>
+      <p><a href="https://www.espacereliance.ca/fr/accueil" target="_blank" rel="noopener">Visiter le site d'Espace Reliance</a></p>
     </div>
   </div>
 </section>
@@ -174,6 +184,7 @@ footer p{margin:0}
 <footer class="band">
   <div class="wrap">
     <p><b>Bon chien Roger</b> · Futur chien d'intervention d'Espace Reliance</p>
+    <p><a href="https://www.espacereliance.ca/fr/faire-un-don/detail/a-notre-tour-dintervenir/6644" target="_blank" rel="noopener" style="color:#1d2b3a;font-weight:700">Faire un don à Espace Reliance</a></p>
     <p>Le contenu de ce site est éducatif. Il ne constitue pas un avis clinique.</p>
   </div>
 </footer>
