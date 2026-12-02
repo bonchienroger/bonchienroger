@@ -10,7 +10,7 @@
 <style>
 /* VOICE: chaleureux, plein d'espoir, Roger parle au « je »
    IDEA: le carnet de route d'un chien en formation, balisé de traces de pattes
-   PICTURE: Roger dessiné, assis avec sa veste, au bout d'un sentier de pattes
+   PICTURE: la vraie photo de Roger, encadrée comme une photo de carnet
    COLOUR and TYPE: jaune soleil dominant, bleu profond, corail en accent ; Baloo 2 + Nunito
    LAYOUT: bandes pleine largeur, accueil en poster, sentier du parcours, grilles qui s'empilent sur mobile */
 :root{color-scheme:light dark;
@@ -37,8 +37,8 @@ header{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px so
 .hero p{font-size:19px}
 .btn{display:inline-flex;align-items:center;min-height:46px;padding:10px 22px;border-radius:999px;font-weight:700;text-decoration:none;border:2px solid #1d2b3a;margin:4px 8px 4px 0}
 .btn.main{background:#1d2b3a;color:#fff}.btn.alt{color:#1d2b3a}
-.fig{position:relative;min-height:340px;aspect-ratio:1/1;max-height:460px;width:100%}
-.fig svg{position:absolute;inset:0;width:100%;height:100%}
+.photo{margin:0;justify-self:center;width:min(100%,420px)}
+.photo img{display:block;width:100%;height:auto;aspect-ratio:5/6;object-fit:cover;border-radius:28px;border:6px solid #fff;box-shadow:0 18px 40px rgba(29,43,58,.25);transform:rotate(1.5deg)}
 .trail{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px;list-style:none;padding:0;margin:28px 0 0;position:relative}
 .trail::before{content:"";position:absolute;top:27px;left:6%;right:6%;border-top:4px dotted var(--sun)}
 .trail li{position:relative;text-align:center;padding:0 4px}
@@ -77,8 +77,7 @@ footer p{margin:0}
 @media(max-width:860px){.grid3{grid-template-columns:minmax(0,1fr)}.reliance .wrap{grid-template-columns:minmax(0,1fr)}
 .trail{grid-template-columns:minmax(0,1fr);gap:18px}.trail::before{top:10px;bottom:10px;left:28px;right:auto;border-top:0;border-left:4px dotted var(--sun)}
 .trail li{display:grid;grid-template-columns:58px minmax(0,1fr);gap:16px;text-align:left;align-items:center}.trail li .dot{margin:0}.trail p{margin:0}}
-@media(max-width:600px){.hero .wrap{grid-template-columns:minmax(0,1fr)}.fig{min-height:260px;max-height:320px}.nav ul{gap:0 14px}.nav ul a{font-size:15px}}
-@media(prefers-reduced-motion:no-preference){.tail{transform-origin:330px 300px;animation:wag 1.6s ease-in-out infinite}@keyframes wag{0%,100%{transform:rotate(-8deg)}50%{transform:rotate(10deg)}}}
+@media(max-width:600px){.hero .wrap{grid-template-columns:minmax(0,1fr)}.photo{width:min(100%,320px)}.nav ul{gap:0 14px}.nav ul a{font-size:15px}}
 </style>
 </head>
 <body>
@@ -106,28 +105,9 @@ footer p{margin:0}
       <a class="btn main" href="#outils">Voir les outils gratuits</a>
       <a class="btn alt" href="#videos">Regarder mes vidéos</a>
     </div>
-    <div class="fig" role="img" aria-label="Illustration de Roger, assis avec sa veste d'intervention, au bout d'un sentier de traces de pattes">
-      <svg viewBox="0 0 420 420" aria-hidden="true">
-        <circle cx="220" cy="200" r="170" fill="#fff3d1"/>
-        <ellipse cx="225" cy="372" rx="130" ry="18" fill="#d9981c" opacity=".55"/>
-        <g fill="#1d2b3a" opacity=".18"><use href="#paw" x="18" y="330" width="34" height="34" transform="rotate(-20 35 347)"/><use href="#paw" x="52" y="290" width="30" height="30" transform="rotate(-10 67 305)"/><use href="#paw" x="40" y="246" width="26" height="26"/></g>
-        <path class="tail" d="M318 312c28-6 52-34 50-66" stroke="#b5743c" stroke-width="18" fill="none" stroke-linecap="round"/>
-        <path d="M150 370c-6-70 8-150 72-162 70-12 104 58 100 162z" fill="#c98a4b"/>
-        <path d="M200 370c0-50 8-96 26-120 20 26 26 70 24 120z" fill="#f4dcc0"/>
-        <path d="M156 268c30 22 108 24 160 0l6 54c-54 26-120 26-172 0z" fill="#e2574c"/>
-        <rect x="214" y="280" width="44" height="24" rx="6" fill="#fff"/><path d="M236 284v16M228 292h16" stroke="#e2574c" stroke-width="5"/>
-        <rect x="168" y="350" width="34" height="26" rx="13" fill="#b5743c"/><rect x="252" y="350" width="34" height="26" rx="13" fill="#b5743c"/>
-        <ellipse cx="228" cy="150" rx="74" ry="68" fill="#c98a4b"/>
-        <path d="M160 112c-30 6-40 66-16 92 14-22 24-56 16-92zM296 112c30 6 40 66 16 92-14-22-24-56-16-92z" fill="#8f5a2b"/>
-        <ellipse cx="228" cy="178" rx="40" ry="30" fill="#f4dcc0"/>
-        <ellipse cx="228" cy="164" rx="13" ry="9" fill="#1d2b3a"/>
-        <path d="M228 174v10M214 190c8 8 20 8 28 0" stroke="#1d2b3a" stroke-width="4" fill="none" stroke-linecap="round"/>
-        <circle cx="202" cy="136" r="8" fill="#1d2b3a"/><circle cx="254" cy="136" r="8" fill="#1d2b3a"/>
-        <circle cx="205" cy="133" r="2.6" fill="#fff"/><circle cx="257" cy="133" r="2.6" fill="#fff"/>
-        <path d="M166 216c40 18 84 18 124 0" stroke="#1f4466" stroke-width="10" fill="none" stroke-linecap="round"/>
-        <circle cx="228" cy="232" r="10" fill="#f5b82e" stroke="#1f4466" stroke-width="3"/>
-      </svg>
-    </div>
+    <figure class="photo">
+      <img src="images/roger.jpg" width="800" height="960" alt="Roger, un jeune labrador chocolat, assis sur une plateforme d'entraînement bleue, la gueule ouverte et l'air content, avec un bandana bleu au cou.">
+    </figure>
   </div>
 </section>
 
